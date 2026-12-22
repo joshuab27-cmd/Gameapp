@@ -32,6 +32,7 @@ h1{font-size:36px;font-weight:800;line-height:1.05}
 #hills button:nth-child(-n+2){color:light-dark(#0b2a33,#fff)}
 #hills button:focus-visible{outline-offset:-5px;outline-color:currentColor;z-index:2}
 #hills svg.r{position:absolute;left:0;top:-18px;width:100%;height:calc(150% + 18px);z-index:-1;pointer-events:none}
+#hills button:first-child svg.r{top:-38px;height:calc(150% + 38px)}
 #hills b{font-weight:600;font-size:18px}
 #hills [aria-pressed=true] b{font-weight:800;font-size:22px}
 #hills i{font-style:normal;margin-left:auto;font-size:15px}
@@ -65,7 +66,7 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:m
 dialog::backdrop{background:#04141acc}
 dialog form{display:grid;gap:14px}dialog h3{font-size:24px;line-height:1.1}
 label{display:grid;gap:4px;font-weight:600;font-size:15px}label>*{font-weight:400;font-size:17px}
-.row{display:flex;flex-wrap:wrap;gap:8px}.row button{padding-inline:12px}.row :first-child{margin-right:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row .edit{grid-column:1/-1}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:12px;min-height:56px;font-weight:600}
 #toast button{border:0;background:none;text-decoration:underline;font-weight:800;padding:0 10px}
 @media(min-width:900px){
@@ -93,7 +94,7 @@ main{padding:44px 48px 110px;margin:0 auto}}
 <label>Notiz<textarea id="e-note" rows="3" maxlength="2000" placeholder="Warum ist dir das wichtig? Was ist der erste Schritt?"></textarea></label>
 <label>Zeitraum<select id="e-h"></select></label>
 <label>Schaffen bis<input id="e-due" type="date" required></label>
-<div class="row"><button type="button" class="plain" id="e-del">Löschen</button><button type="button" class="plain" id="e-x">Abbrechen</button><button class="main">Speichern</button></div></form></dialog>
+<div class="row"><button type="button" class="plain" id="e-x">Abbrechen</button><button class="main">Speichern</button><button type="button" class="edit" id="e-del">Ziel löschen</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Rückgängig</button></div>
 <script>
 {
